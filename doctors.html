@@ -407,6 +407,17 @@ async function saveEntry(){
   try{
     const r=await rpc("doc_save",{pw:S.pw,p_id:editing?S.editId:S.myId,p_day:today(),p_name:name,p_phone:phone,p_specialty:spec,p_cases:cases,p_editor:editor,p_editor_role:erole});
     if(r&&r.error){
+      // التسجيل اللي على الجهاز مش موجود على السيرفر (اتمسح أو اليوم اتغير) — بنحفظه من جديد
+      if(r.error==="notfound"){
+        S.myId=null;localStorage.removeItem("de_me");
+        const r2=await rpc("doc_save",{pw:S.pw,p_id:null,p_day:today(),p_name:name,p_phone:phone,p_specialty:spec,p_cases:cases,p_editor:editor,p_editor_role:erole});
+        if(r2&&r2.ok){
+          if(editing){await finishEdit();return;}
+          S.myId=r2.id||null;
+          localStorage.setItem("de_me",JSON.stringify({id:S.myId,day:today()}));
+          setState(t("savedList"),"good");return;
+        }
+      }
       setState(r.error==="spec"?t("errSpec"):t("saveFail")+" — "+r.error,"bad");
       return;
     }
