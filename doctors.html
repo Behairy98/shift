@@ -68,6 +68,14 @@ textarea{min-height:54px;resize:vertical}
 .listhead input[type=date]{width:auto;flex:0 0 auto;padding:8px}
 .listhead .sp{flex:1}
 .sum{font-size:13px;color:var(--c);font-weight:700;margin:8px 0 2px}
+.tabs{display:flex;gap:8px;margin:2px 0 8px}
+.tabs button{flex:1;background:#e3ecee;color:var(--c);border:1px solid var(--bd);font-weight:700;font-size:14px;padding:9px}
+.tabs button.on{background:var(--c);color:#fff;border-color:var(--c)}
+.editbar{background:#fff7e6;border-color:#efd9a6;padding:10px 14px}
+.editbar .eb{display:flex;gap:8px;align-items:center}
+.editbar .eb span{flex:1;font-size:13.5px;color:#7a5a10;font-weight:700;line-height:1.45}
+.badge.mine{background:#fff7e6;border-color:#efd9a6;color:#7a5a10}
+.edline{font-size:12px;color:#5c6f75;margin-top:8px;background:#f2f7f7;border:1px solid #dde8e9;border-radius:8px;padding:4px 9px;display:inline-block}
 .phead{text-align:center;margin:6px 0 12px;line-height:1.5}
 .phead .plogo{width:46px;height:46px;object-fit:contain;display:block;margin:0 auto 4px}
 .phead b{font-size:17px;color:var(--c)}
@@ -95,6 +103,11 @@ textarea{min-height:54px;resize:vertical}
 </header>
 
 <main>
+  <div class="tabs noprint hidden" id="docTabs">
+    <button data-tab="mine" class="on" id="tabMine">تسجيلي</button>
+    <button data-tab="team" id="tabTeam">فريق التخصص</button>
+  </div>
+
   <section id="gate" class="hidden">
     <div class="card gate">
       <img class="logo" id="gateLogo" alt="logo">
@@ -117,6 +130,9 @@ textarea{min-height:54px;resize:vertical}
   </section>
 
   <section id="scr-form" class="hidden">
+    <div class="card editbar hidden" id="editBar">
+      <div class="eb"><span id="editWho"></span><button class="sec" id="editCancel">إلغاء</button></div>
+    </div>
     <div class="card">
       <h2 id="hWho">بيانات الطبيب</h2>
       <label for="fName" id="lName">الاسم</label>
@@ -164,6 +180,19 @@ textarea{min-height:54px;resize:vertical}
     <div id="listMsg"></div>
     <div id="docList"></div>
   </section>
+
+  <section id="scr-team" class="hidden">
+    <div class="card noprint">
+      <div class="listhead">
+        <span class="sum" id="teamSum"></span>
+        <span class="sp"></span>
+        <button class="sec" id="teamRefresh">تحديث</button>
+      </div>
+      <div class="hint" id="teamHint"></div>
+    </div>
+    <div id="teamMsg"></div>
+    <div id="teamList"></div>
+  </section>
 </main>
 
 <div class="bar hidden" id="formBar">
@@ -208,7 +237,10 @@ ar:{app:"إندورس الأطباء",sub:"تسجيل الأطباء والحا�
  autoDel:"التسجيلات محفوظة بالتاريخ. اختار أي يوم من التاريخ فوق، و«حذف كل اليوم» بيمسح تسجيلات اليوم المختار.",
  delDay:"حذف كل اليوم",confirmDay:"حذف كل تسجيلات {d}؟ ({n} تسجيل) لا يمكن التراجع.",
  mine:"جلب تسجيلي السابق",mineHint:"لو سجلت النهارده من جهاز تاني، اكتب رقم الموبايل واضغط جلب، وهتلاقي حالاتك وتقدر تعدلها.",
- mineOk:"تم جلب تسجيلك ✔ — عدّل واضغط حفظ",mineNone:"مفيش تسجيل بالرقم ده النهارده",delOk:"تم الحذف"},
+ mineOk:"تم جلب تسجيلك ✔ — عدّل واضغط حفظ",mineNone:"مفيش تسجيل بالرقم ده النهارده",delOk:"تم الحذف",
+ tabMine:"تسجيلي",tabTeam:"فريق التخصص",teamHint:"تقدر تشوف كل أطباء تخصصك النهارده، وتفتح أي تسجيل منهم وتعدله.",teamEmpty:"مفيش تسجيلات في تخصصك النهارده",
+ edit:"تعديل",editing:"بتعدل تسجيل:",cancel:"إلغاء",whoOther:"تعديل تسجيل زميل",teamSaved:"تم حفظ تعديلك ✔",
+ errSpec:"مش مسموح تعدل تسجيل في تخصص تاني",mineBadge:"تسجيلي",today:"النهارده",editedBy:"آخر تعديل:",mgrWord:"الإدارة"},
 en:{app:"Doctor Endorsement",sub:"Doctors and cases on shift",lang:"العربية",logout:"Sign out",
  who:"Doctor",name:"Name",phone:"Mobile",spec:"Specialty",cases:"Cases",
  addCase:"+ Add case",caseN:"Case",del:"Delete",patient:"Patient",patientPh:"e.g. Bed 12",
@@ -228,7 +260,10 @@ en:{app:"Doctor Endorsement",sub:"Doctors and cases on shift",lang:"العربي
  autoDel:"Entries are kept by date. Pick any day above; «Delete day» removes the entries of the chosen day.",
  delDay:"Delete day",confirmDay:"Delete all entries for {d}? ({n} entries) This cannot be undone.",
  mine:"Load my earlier entry",mineHint:"If you already entered today from another phone, type your mobile and tap Load.",
- mineOk:"Loaded ✔ — edit and save",mineNone:"No entry with that number today",delOk:"Deleted"}};
+ mineOk:"Loaded ✔ — edit and save",mineNone:"No entry with that number today",delOk:"Deleted",
+ tabMine:"My entry",tabTeam:"My specialty",teamHint:"You can see every doctor in your specialty today, and open any entry to edit it.",teamEmpty:"No entries in your specialty today",
+ edit:"Edit",editing:"Editing:",cancel:"Cancel",whoOther:"Editing a colleague's entry",teamSaved:"Saved ✔",
+ errSpec:"You can only edit entries in your specialty",mineBadge:"Mine",today:"today",editedBy:"Edited by",mgrWord:"management"}};
 const SPECS=[
  {k:"surgery",ar:"جراحة عامة",en:"General surgery"},
  {k:"ortho",  ar:"عظام",      en:"Orthopedics"},
@@ -263,14 +298,16 @@ function setLang(l){
   $("#refresh").textContent=t("refresh");$("#printBtn").textContent=t("printBtn");
   $("#search").placeholder=t("search");$("#autoDelNote").textContent=t("autoDel");
   $("#delDay").textContent=t("delDay");$("#mineBtn").textContent=t("mine");$("#mineHint").textContent=t("mineHint");
+  $("#tabMine").textContent=t("tabMine");$("#tabTeam").textContent=t("tabTeam");
+  $("#teamRefresh").textContent=t("refresh");$("#teamHint").textContent=t("teamHint");$("#editCancel").textContent=t("cancel");
   $("#fName").placeholder=l==="ar"?"د. ":"Dr. ";
   $("#gSpecL").textContent=t("specL");$("#gSpecHint").textContent=t("specHint");
   fillSpecs();
-  renderCases();renderList();
+  renderCases();renderList();renderTeam();
 }
 
 /* ===== حالة ===== */
-const S={pw:"",role:"",id:null,cases:[],entries:[]};
+const S={pw:"",role:"",myId:null,editId:null,editName:"",cases:[],entries:[],team:[]};
 
 /* ===== السحابة ===== */
 async function rpc(fn,args){
@@ -285,6 +322,7 @@ async function rpc(fn,args){
 
 /* ===== المسودة على الجهاز ===== */
 function saveDraft(){
+  if(S.editId)return;
   const name=$("#fName").value,phone=$("#fPhone").value,spec=$("#fSpec").value;
   localStorage.setItem("de_draft",JSON.stringify({name:name,phone:phone,spec:spec,cases:S.cases,day:today()}));
   localStorage.setItem("de_info",JSON.stringify({name:name,phone:phone,spec:spec}));
@@ -304,7 +342,7 @@ function loadDraft(){
   const sp=localStorage.getItem("de_spec")||"";
   if(!$("#fSpec").value&&sp)$("#fSpec").value=sp;
   let me=null;try{me=JSON.parse(localStorage.getItem("de_me")||"null");}catch(e){}
-  if(me&&me.day===today())S.id=me.id||null;
+  if(me&&me.day===today())S.myId=me.id||null;
   if(!S.cases.length)S.cases=[blankCase()];
 }
 
@@ -335,33 +373,51 @@ function renderCases(){
 }
 
 /* ===== واجهة ===== */
-function show(id){["gate","scr-form","scr-list"].forEach(s=>$("#"+s).classList.toggle("hidden",s!==id));}
+function show(id){["gate","scr-form","scr-list","scr-team"].forEach(s=>$("#"+s).classList.toggle("hidden",s!==id));}
 function setState(msg,kind){
   const e=$("#saveState");e.textContent=msg||"";e.className="state"+(kind?" "+kind:"");
 }
 
 /* ===== حفظ ===== */
 async function saveEntry(){
-  const name=$("#fName").value.trim(),phone=$("#fPhone").value.trim(),spec=$("#fSpec").value.trim();
+  const name=$("#fName").value.trim(),phone=$("#fPhone").value.trim();
+  const editing=!!S.editId;
+  const spec=($("#fSpec").value||specOf()).trim();
   if(!name){setState(t("needName"),"bad");return;}
   if(!phone){setState(t("needPhone"),"bad");return;}
   if(!spec){setState(t("needSpec"),"bad");return;}
   const cases=S.cases.filter(c=>["p","h","pr","e","a"].some(k=>(c[k]||"").trim()));
+  const editor=S.role==="manager"?"":myName();
+  const erole=S.role||"doctor";
   saveDraft();
   if(DEMO){
+    if(editing){
+      S.entries=S.entries.map(e=>e.id===S.editId?Object.assign({},e,{name:name,phone:phone,cases:cases,
+        edited_by:editor,edited_role:erole,edited_at:new Date().toISOString()}):e);
+      await finishEdit();return;
+    }
     setState(t("savedList"),"good");
-    const mine={id:"demo-me",name:name,phone:phone,specialty:spec,cases:cases,created_at:new Date().toISOString()};
+    const mine={id:"demo-me",name:name,phone:phone,specialty:spec,cases:cases,created_at:new Date().toISOString(),
+      edited_by:editor,edited_role:erole,edited_at:new Date().toISOString()};
+    S.myId="demo-me";
     S.entries=[mine].concat(S.entries.filter(e=>e.id!=="demo-me"));
     renderList();return;
   }
   setState(t("saving"));
   try{
-    const r=await rpc("doc_save",{pw:S.pw,p_id:S.id,p_day:today(),p_name:name,p_phone:phone,p_specialty:spec,p_cases:cases});
-    if(r&&r.error)throw new Error(r.error);
-    S.id=r.id||S.id;
-    localStorage.setItem("de_me",JSON.stringify({id:S.id,day:today()}));
+    const r=await rpc("doc_save",{pw:S.pw,p_id:editing?S.editId:S.myId,p_day:today(),p_name:name,p_phone:phone,p_specialty:spec,p_cases:cases,p_editor:editor,p_editor_role:erole});
+    if(r&&r.error){
+      setState(r.error==="spec"?t("errSpec"):t("saveFail")+" — "+r.error,"bad");
+      return;
+    }
+    if(editing){await finishEdit();return;}
+    S.myId=r.id||S.myId;
+    localStorage.setItem("de_me",JSON.stringify({id:S.myId,day:today()}));
     setState(t("savedList"),"good");
-  }catch(e){setState(t("saveFail")+" — "+e.message,"bad");}
+  }catch(e){
+    const m=String(e.message||"");
+    setState(/404|not find|does not exist|schema cache|PGRST202/i.test(m)?t("needSql"):t("saveFail")+" — "+m,"bad");
+  }
 }
 
 /* ===== جلب تسجيلي / حذف يوم ===== */
@@ -374,7 +430,7 @@ async function fetchMine(){
     if(!e){setState(t("mineNone"),"bad");return;}
     $("#fName").value=e.name||"";$("#fSpec").value=e.specialty||"";
     S.cases=(e.cases&&e.cases.length)?e.cases:[blankCase()];
-    S.id=e.id;renderCases();saveDraft();setState(t("mineOk"),"good");return;
+    S.myId=e.id;renderCases();saveDraft();setState(t("mineOk"),"good");return;
   }
   setState(t("loading"));
   try{
@@ -384,7 +440,7 @@ async function fetchMine(){
     const e=r.entry;
     $("#fName").value=e.name||"";$("#fPhone").value=e.phone||"";$("#fSpec").value=e.specialty||"";
     S.cases=(e.cases&&e.cases.length)?e.cases:[blankCase()];
-    S.id=e.id;
+    S.myId=e.id;
     localStorage.setItem("de_me",JSON.stringify({id:e.id,day:today()}));
     renderCases();saveDraft();setState(t("mineOk"),"good");
   }catch(err){setState(t("saveFail")+" — "+err.message,"bad");}
@@ -428,18 +484,45 @@ function caseBlock(c){
   if(c.a&&c.a.trim())parts.push('<div class="f"><b>'+t("plan")+':</b> '+esc(c.a)+'</div>');
   return '<div class="cc"><div class="pl">'+esc(c.p||"—")+"</div>"+parts.join("")+"</div>";
 }
-function docCard(e){
+const digits=s=>String(s==null?"":s).replace(/\D/g,"");
+function myPhone(){let i=null;try{i=JSON.parse(localStorage.getItem("de_info")||"null");}catch(e){}return digits(i&&i.phone);}
+function isMine(e){
+  const cur=digits($("#fPhone").value);
+  return !!(S.myId&&e.id===S.myId)||(!!cur&&digits(e.phone)===cur)||(!!myPhone()&&digits(e.phone)===myPhone());
+}
+function specOf(){return ($("#fSpec").value||localStorage.getItem("de_spec")||"").trim();}
+function myName(){
+  let n=(S.backup&&S.backup.name)||"";
+  if(!n){try{n=(JSON.parse(localStorage.getItem("de_info")||"null")||{}).name||"";}catch(e){}}
+  return String(n).trim();
+}
+function editLine(e){
+  if(!e.edited_at)return "";
+  const tm=new Date(e.edited_at);
+  if(isNaN(tm.getTime()))return "";
+  const same=!!e.edited_by&&String(e.edited_by).trim()===String(e.name||"").trim();
+  if(same&&e.edited_role!=="manager")return "";
+  const hh=pad(tm.getHours())+":"+pad(tm.getMinutes());
+  const who=e.edited_role==="manager"?t("mgrWord"):(String(e.edited_by||"").trim()||t("docWord"));
+  return '<div class="edline noprint">'+t("editedBy")+" "+esc(who)+" · "+hh+'</div>';
+}
+function docCard(e,mode){
   const cs=(e.cases||[]).filter(c=>["p","h","pr","e","a"].some(k=>(c[k]||"").trim()));
   const tm=e.created_at?new Date(e.created_at):null;
   const hh=tm?pad(tm.getHours())+":"+pad(tm.getMinutes()):"";
+  const act=mode==="team"
+    ? '<button class="sec" data-edit style="font-size:12.5px;padding:5px 10px">'+t("edit")+'</button>'
+    : '<button class="danger" data-del style="font-size:12.5px;padding:5px 10px">'+t("del")+'</button>';
   return '<div class="doc" data-id="'+esc(e.id)+'">'+
     '<div class="hd"><span class="nm">'+esc(e.name||"")+'</span>'+
+    (mode==="team"&&isMine(e)?'<span class="badge mine">'+t("mineBadge")+'</span>':'')+
     '<span class="badge cnt">'+cs.length+" "+t("caseWord")+'</span></div>'+
     '<div class="meta">'+(e.phone?'<a class="call" href="tel:'+esc(e.phone)+'"><span class="ico"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.3 1l-2.2 2.3z"/></svg></span> '+esc(e.phone)+'</a>':'')+
     (e.phone?'<button class="copy noprint" data-copy="'+esc(e.phone)+'">'+t("copy")+'</button>':'')+
     (hh?'<span>'+t("at")+" "+hh+'</span>':'')+'</div>'+
     '<div class="cs">'+(cs.length?cs.map(caseBlock).join(""):'<div class="hint">'+t("noCases")+'</div>')+'</div>'+
-    '<div class="noprint" style="margin-top:8px"><button class="danger" data-del style="font-size:12.5px;padding:5px 10px">'+t("del")+'</button></div>'+
+    editLine(e)+
+    '<div class="noprint" style="margin-top:8px">'+act+'</div>'+
     '</div>';
 }
 function renderList(){
@@ -466,6 +549,23 @@ function renderList(){
     html+=docCard(e);
   });
   box.innerHTML=html;
+  bindCopy(box);
+  box.querySelectorAll("[data-del]").forEach(b=>{
+    b.onclick=async()=>{
+      const id=b.closest(".doc").dataset.id;
+      if(!confirm(t("confirmDel")))return;
+      if(DEMO){S.entries=S.entries.filter(e=>e.id!==id);renderList();return;}
+      try{
+        const r=await rpc("doc_delete",{pw:S.pw,p_id:id,p_day:$("#lDate").value||today()});
+        if(r&&r.error)throw new Error(r.error);
+        S.entries=S.entries.filter(e=>e.id!==id);renderList();
+      }catch(e){$("#listMsg").innerHTML='<div class="msg err">'+esc(e.message)+'</div>';}
+    };
+  });
+}
+
+/* ===== فريقي: نفس التخصص ===== */
+function bindCopy(box){
   box.querySelectorAll("[data-copy]").forEach(b=>{
     b.onclick=async()=>{
       const num=String(b.dataset.copy||"").replace(/[^\d+]/g,"");
@@ -481,18 +581,91 @@ function renderList(){
       }catch(err){b.textContent=t("copyFail");setTimeout(back,1600);}
     };
   });
-  box.querySelectorAll("[data-del]").forEach(b=>{
-    b.onclick=async()=>{
-      const id=b.closest(".doc").dataset.id;
-      if(!confirm(t("confirmDel")))return;
-      if(DEMO){S.entries=S.entries.filter(e=>e.id!==id);renderList();return;}
-      try{
-        const r=await rpc("doc_delete",{pw:S.pw,p_id:id,p_day:$("#lDate").value||today()});
-        if(r&&r.error)throw new Error(r.error);
-        S.entries=S.entries.filter(e=>e.id!==id);renderList();
-      }catch(e){$("#listMsg").innerHTML='<div class="msg err">'+esc(e.message)+'</div>';}
-    };
-  });
+}
+function setTabUI(name){
+  document.querySelectorAll("#docTabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===name));
+}
+function bar(on){$("#formBar").classList.toggle("hidden",!on);}
+function updateChrome(){
+  const on=!!S.editId;
+  $("#docTabs").classList.toggle("hidden",!(S.role==="doctor"&&!on));
+  $("#editBar").classList.toggle("hidden",!on);
+  $("#editWho").textContent=on?(t("editing")+" "+(S.editName||"")):"";
+  $("#fSpec").disabled=on;
+  $("#mineBtn").classList.toggle("hidden",on);
+  $("#mineHint").classList.toggle("hidden",on);
+  $("#hWho").textContent=on?t("whoOther"):t("who");
+}
+function renderTeam(){
+  const box=$("#teamList");if(!box)return;
+  const sp=specOf();
+  const list=S.team.slice().sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
+  $("#teamSum").textContent=(sp?specLabel(sp):t("allSpecs"))+" · "+t("today")+" · "+list.length+" "+t("docWord");
+  if(!list.length){box.innerHTML='<div class="msg info">'+t("teamEmpty")+'</div>';return;}
+  box.innerHTML=list.map(e=>docCard(e,"team")).join("");
+  bindCopy(box);
+  box.querySelectorAll("[data-edit]").forEach(b=>{b.onclick=()=>openEntry(b.closest(".doc").dataset.id);});
+}
+async function loadTeam(){
+  const sp=specOf();
+  $("#teamHint").textContent=t("teamHint");
+  $("#teamSum").textContent=(sp?specLabel(sp):t("allSpecs"))+" · "+t("today");
+  if(!sp){$("#teamList").innerHTML='<div class="msg err">'+t("needSpec")+'</div>';return;}
+  if(DEMO){S.team=S.entries.filter(e=>(e.specialty||"")===sp);renderTeam();return;}
+  $("#teamMsg").innerHTML='<div class="msg info">'+t("loading")+'</div>';
+  try{
+    const r=await rpc("doc_team",{pw:S.pw,p_day:today(),p_specialty:sp});
+    if(r&&r.error)throw new Error(r.error);
+    S.team=(r&&r.entries)||[];
+    $("#teamMsg").innerHTML="";
+  }catch(e){
+    S.team=[];
+    const m=String(e.message||"");
+    $("#teamMsg").innerHTML='<div class="msg err">'+(/404|not find|does not exist|schema cache/i.test(m)?esc(t("needSql")):esc(t("netErr"))+" — "+esc(m))+'</div>';
+  }
+  renderTeam();
+}
+function openEntry(id){
+  const e=S.team.find(x=>x.id===id);if(!e)return;
+  if(isMine(e)){S.editId=null;S.editName="";S.myId=e.id;}
+  else{
+    S.backup={name:$("#fName").value,phone:$("#fPhone").value,spec:$("#fSpec").value,cases:S.cases};
+    S.editId=e.id;S.editName=e.name||"";
+  }
+  $("#fName").value=e.name||"";
+  $("#fPhone").value=e.phone||"";
+  if(e.specialty)$("#fSpec").value=e.specialty;
+  S.cases=(e.cases&&e.cases.length)?JSON.parse(JSON.stringify(e.cases)):[blankCase()];
+  renderCases();
+  updateChrome();
+  setTabUI("team");
+  setState("","");
+  show("scr-form");
+  bar(true);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function restoreSelf(){
+  if(!S.backup)return;
+  $("#fName").value=S.backup.name||"";
+  $("#fPhone").value=S.backup.phone||"";
+  $("#fSpec").value=S.backup.spec||"";
+  S.cases=(S.backup.cases&&S.backup.cases.length)?S.backup.cases:[blankCase()];
+  S.backup=null;
+}
+function cancelEdit(){
+  S.editId=null;S.editName="";
+  updateChrome();setTabUI("mine");
+  loadDraft();restoreSelf();renderCases();
+  show("scr-form");bar(true);setState("");
+}
+async function finishEdit(){
+  S.editId=null;S.editName="";
+  updateChrome();setTabUI("team");
+  loadDraft();restoreSelf();renderCases();
+  show("scr-team");bar(false);
+  await loadTeam();
+  $("#teamMsg").innerHTML='<div class="msg ok">'+t("teamSaved")+'</div>';
+  setState("");
 }
 
 /* ===== الدخول ===== */
@@ -507,10 +680,12 @@ function setWho(r){
 }
 function showGate(){
   show("gate");
+  S.editId=null;S.editName="";
   $("#formBar").classList.add("hidden");
   $("#logoutBtn").classList.add("hidden");
   $("#gMsg").innerHTML="";
   setWho(whoRole||"doctor");
+  updateChrome();
   $("#gPw").focus();
 }
 async function tryGate(){
@@ -548,7 +723,7 @@ async function tryGate(){
 }
 function logout(){
   localStorage.removeItem("de_auth");
-  S.pw="";S.role="";
+  S.pw="";S.role="";S.myId=null;S.team=[];S.backup=null;
   showGate();
 }
 
@@ -563,10 +738,12 @@ function start(role){
     show("scr-list");loadList();
   }else{
     loadDraft();renderCases();
+    setTabUI("mine");
     show("scr-form");
     $("#formBar").classList.remove("hidden");
     if(DEMO)$("#saveState").textContent=t("demoNote");
   }
+  updateChrome();
 }
 async function boot(){
   $("#logo").src=LOGO;$("#gateLogo").src=LOGO;
@@ -590,13 +767,24 @@ async function boot(){
   ["fName","fPhone","fSpec"].forEach(id=>$("#"+id).addEventListener("input",saveDraft));
   $("#fSpec").addEventListener("change",()=>{const v=$("#fSpec").value;if(v)localStorage.setItem("de_spec",v);saveDraft();});
   $("#specFilter").addEventListener("change",renderList);
+  $("#teamRefresh").onclick=loadTeam;
+  $("#editCancel").onclick=cancelEdit;
+  document.querySelectorAll("#docTabs button").forEach(b=>{
+    b.onclick=()=>{
+      const tab=b.dataset.tab;
+      if(tab==="team"){setTabUI("team");show("scr-team");bar(false);loadTeam();}
+      else{setTabUI("mine");show("scr-form");bar(true);}
+    };
+  });
 
   if(DEMO){
     demoSeed();
     const r=Q.get("role")||"doctor";
     S.pw="demo";
     if(Q.has("gate")){whoRole=r;showGate();return;}
-    start(r);return;
+    start(r);
+    if(Q.get("tab")==="team"){setTabUI("team");show("scr-team");bar(false);loadTeam();}
+    return;
   }
   let a=null;try{a=JSON.parse(localStorage.getItem("de_auth")||"null");}catch(e){}
   if(!a||!a.pw){showGate();return;}
@@ -615,7 +803,7 @@ function demoSeed(){
    {id:"d1",name:"د. أحمد سامي",phone:"0100 111 2233",specialty:"icu",created_at:mins(96),cases:[
      {p:"سرير 12 - م.أ",h:"سكري + ضغط، دخل امبارح بتعب في النفس",pr:"نهجان مع مجهود بسيط، O2 92% على هواء الغرفة",e:"اتحسن على أكسجين 2 لتر، السكر اتظبط، مفيش حرارة 24 ساعة",a:"إيكو قلب بكرة الصبح + متابعة وظائف كلى"},
      {p:"سرير 7 - ع.ح",h:"قرحة معدة سابقة",pr:"ألم أعلى البطن مع قيء دم مرة واحدة",e:"منظار الصبح: قرحة نازفة، اتوقف النزيف",a:"متابعة Hb بعد 6 ساعات + PPI وريد"}]},
-   {id:"d2",name:"د. منى عبد الرحمن",phone:"0100 222 3344",specialty:"surgery",created_at:mins(78),cases:[
+   {id:"d2",name:"د. منى عبد الرحمن",phone:"0100 222 3344",specialty:"surgery",created_at:mins(78),edited_by:"د. سامح فؤاد",edited_role:"doctor",edited_at:mins(20),cases:[
      {p:"سرير 3 - س.م",h:"فتق أربي أيمن",pr:"ألم موضعي، مفيش علامات اختناق",e:"دخل القائمة، تحاليل ما قبل العملية خلصت",a:"عملية بكرة 8 الصبح — تجهيز وصيام من 12 بالليل"},
      {p:"سرير 15 - ن.ف",h:"استئصال مرارة من 3 أيام",pr:"ألم بسيط حول الجرح",e:"الجرح نضيف، مفيش إفرازات، أكل بدأ",a:"خروج النهارده بعد الغيار"}]},
    {id:"d3",name:"د. كريم فؤاد",phone:"0100 333 4455",specialty:"ortho",created_at:mins(54),cases:[
@@ -626,7 +814,13 @@ function demoSeed(){
    {id:"d5",name:"د. طارق حسين",phone:"0100 555 6677",specialty:"er",created_at:mins(12),cases:[
      {p:"سرير 2 - ف.ع",h:"جلطة قلبية قديمة + قصور قلب",pr:"تورم في الرجلين ونهجان عند النوم",e:"مدر بولي وريد، نزل 1.5 لتر سوائل",a:"رفع جرعة الديجوكسين؟ استشارة قلب أول"}]},
    {id:"d6",name:"د. ياسر عبد الله",phone:"0100 666 9900",specialty:"anes",created_at:mins(8),cases:[
-     {p:"سرير 8 - ح.م",h:"فتق أربي، محتاج عملية بكرة",pr:"تقييم ما قبل التخدير، ضغط متظبط",e:"أشعة صدر سليمة، تحاليل التجلط طبيعية",a:"موافق على التخدير النصفي — ASA II"}]}
+     {p:"سرير 8 - ح.م",h:"فتق أربي، محتاج عملية بكرة",pr:"تقييم ما قبل التخدير، ضغط متظبط",e:"أشعة صدر سليمة، تحاليل التجلط طبيعية",a:"موافق على التخدير النصفي — ASA II"}]},
+   {id:"demo-me",name:"د. سارة عادل",phone:"0100 666 7788",specialty:"gyn",created_at:mins(6),cases:[
+     {p:"سرير 6 - ر.أ",h:"حمل أول، 38 أسبوع",pr:"ألم طلق من 3 ساعات، فتح 4 سم",e:"متابعة نبض الجنين كل ساعة، مفيش علامات خطر",a:"تحويل لغرفة الولادة + تجهيز دم"}]},
+   {id:"d7",name:"د. نهى سامي",phone:"0100 777 1122",specialty:"gyn",created_at:mins(44),cases:[
+     {p:"سرير 4 - أ.م",h:"حمل تاني، 34 أسبوع",pr:"ألم أسفل البطن ومغص",e:"نبض الجنين 140، مفيش انقباضات منتظمة",a:"حقنة رئة للجنين + متابعة كل 4 ساعات"}]},
+   {id:"d8",name:"د. رانيا فتحي",phone:"0100 888 3344",specialty:"gyn",created_at:mins(19),edited_by:"د. نهى سامي",edited_role:"doctor",edited_at:mins(10),cases:[
+     {p:"سرير 10 - ن.س",h:"قيصرية أولى من يومين",pr:"تعب عام ودوخة",e:"هيموجلوبين 9.5، مفيش نزيف",a:"حديد وريد + مراجعة التحاليل بكرة"}]}
   ];
   $("#fName").value="د. سارة عادل";
   $("#fPhone").value="0100 666 7788";
