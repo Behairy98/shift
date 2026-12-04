@@ -191,7 +191,7 @@ const longDate=s=>{try{const p=String(s).split("-");const d=new Date(+p[0],+p[1]
 const L={
 ar:{app:"إندورس الأطباء",sub:"تسجيل الأطباء والحالات",lang:"English",logout:"خروج",
  who:"بيانات الطبيب",name:"الاسم",phone:"الموبايل",spec:"التخصص",cases:"الحالات",
- addCase:"+ إضافة حالة",caseN:"حالة",del:"حذف",patient:"المريض",patientPh:"مثال: سرير 12 - م.أ",
+ addCase:"+ إضافة حالة",caseN:"حالة",del:"حذف",patient:"المريض",patientPh:"مثال: سرير 12",
  patientHint:"اكتب رقم السرير والأحرف الأولى فقط، بدون اسم المريض الكامل.",
  hist:"التاريخ المرضي",pres:"الشكوى عند الدخول",events:"الأحداث والمستجدات",plan:"المطلوب / الخطة",
  save:"حفظ",saving:"جارٍ الحفظ...",savedList:"تم الحفظ ✔ — تقدر ترجع في أي وقت وتعدل",
@@ -211,7 +211,7 @@ ar:{app:"إندورس الأطباء",sub:"تسجيل الأطباء والحا�
  mineOk:"تم جلب تسجيلك ✔ — عدّل واضغط حفظ",mineNone:"مفيش تسجيل بالرقم ده النهارده",delOk:"تم الحذف"},
 en:{app:"Doctor Endorsement",sub:"Doctors and cases on shift",lang:"العربية",logout:"Sign out",
  who:"Doctor",name:"Name",phone:"Mobile",spec:"Specialty",cases:"Cases",
- addCase:"+ Add case",caseN:"Case",del:"Delete",patient:"Patient",patientPh:"e.g. Bed 12 - M.A",
+ addCase:"+ Add case",caseN:"Case",del:"Delete",patient:"Patient",patientPh:"e.g. Bed 12",
  patientHint:"Use the bed number and initials only, never the patient's full name.",
  hist:"History",pres:"Presentation",events:"Events",plan:"Pending / plan",
  save:"Save",saving:"Saving...",savedList:"Saved ✔ — come back and edit any time",
@@ -319,7 +319,6 @@ function renderCases(){
     d.innerHTML=
       '<h3><span>'+t("caseN")+" "+(i+1)+'</span><button class="x" data-del>'+t("del")+'</button></h3>'+
       '<label>'+t("patient")+'</label><input data-k="p" value="'+esc(c.p)+'" placeholder="'+esc(t("patientPh"))+'">'+
-      '<div class="hint">'+t("patientHint")+'</div>'+
       '<label>'+t("hist")+'</label><textarea data-k="h">'+esc(c.h)+'</textarea>'+
       '<label>'+t("pres")+'</label><textarea data-k="pr">'+esc(c.pr)+'</textarea>'+
       '<label>'+t("events")+'</label><textarea data-k="e">'+esc(c.e)+'</textarea>'+
